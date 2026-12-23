@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* Light/dark themes. Dark is selected (own steps), not an automatic invert. */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --border: #e3e6eb;
+  --text: #191919;
+  --text-2: #5f6670;
+  --text-3: #8a9099;
+  --brand: #1b64be;
+  --brand-soft: #e6f0fc;
+  --grid: #eceef1;
+
+  /* categorical slots (validated reference order) */
+  --s1: #257de0; /* blue    – HVAC */
+  --s2: #f47230; /* orange  – Guest rooms */
+  --s3: #00b894; /* aqua    – Lighting */
+  --s4: #f2a600; /* yellow  – Kitchen & laundry */
+  --s5: #ee7fac; /* magenta – Water & pumps */
+
+  /* status – always paired with icon + label */
+  --good: #0aac23;
+  --good-text: #006c10;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111213;
+  --surface: #191919;
+  --surface-2: #222324;
+  --border: #2e3033;
+  --text: #efefef;
+  --text-2: #a5a9ae;
+  --text-3: #7c8187;
+  --brand: #519ced;
+  --brand-soft: #16263b;
+  --grid: #2a2c2f;
+
+  --s1: #338ced;
+  --s2: #e76624;
+  --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+
+  --good-text: #4cc75e;
+}
+
+@theme inline {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.15rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55rem;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-good: var(--good);
+  --color-good-text: var(--good-text);
+  --color-warning: var(--warning);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts: recessive axes/grid, no focus outline box on click */
+.recharts-wrapper,
+.recharts-surface {
+  outline: none;
+}
+.recharts-cartesian-axis-tick-value,
+.recharts-cartesian-axis-tick-value tspan {
+  fill: var(--text-2) !important;
+  stroke: none !important;
+  font-size: 12px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* Live demand chart: glowing line + pulsing "now" marker */
+.live-glow .recharts-line-curve {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--s1) 55%, transparent));
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.45); opacity: 0.55; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring { animation: none; opacity: 0.2; }
+}
+.water-glow .recharts-area-curve {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--s3) 50%, transparent));
+}
