@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Building2, Menu, Moon, Sun, X, Zap } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Building2, Loader2, LogOut, Menu, Moon, Sun, X, Zap } from "lucide-react";
+import { signOut, useUser } from "@/lib/auth";
 import { NAV } from "@/lib/nav";
 import { HOTEL } from "@/lib/data";
 import { useSgClock } from "@/lib/clock";
@@ -67,6 +68,30 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const mobileItems = NAV.filter((n) => n.mobile);
   const moreActive = !mobileItems.some((n) => isActive(pathname, n.href));
+  const user = useUser();
+  const router = useRouter();
+  const onLogin = pathname === "/login";
+
+  // Not signed in → send to the login page.
+  useEffect(() => {
+    if (!onLogin && user === "") router.replace("/login");
+  }, [onLogin, user, router]);
+
+  if (onLogin) return <>{children}</>;
+  if (!user) {
+    return (
+      <div className="grid min-h-dvh place-items-center text-ink-2" role="status">
+        <span className="flex items-center gap-2 text-sm">
+          <Loader2 className="size-4 animate-spin" /> Loading EnergyLens…
+        </span>
+      </div>
+    );
+  }
+
+  const logout = () => {
+    signOut();
+    router.replace("/login");
+  };
 
   return (
     <div className="flex min-h-dvh">
@@ -110,9 +135,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
             >
               {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </button>
-            <div className="ml-1 grid size-8 place-items-center rounded-full bg-brand-soft text-xs font-semibold text-brand">
+            <div className="ml-1 grid size-8 place-items-center rounded-full bg-brand-soft text-xs font-semibold text-brand" title={`Signed in as ${user}`}>
               GM
             </div>
+            <button
+              onClick={logout}
+              className="ml-1 inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-ink-2 hover:bg-surface-2 hover:text-ink"
+            >
+              <LogOut className="size-4" />
+              <span className="hidden sm:inline">Log out</span>
+            </button>
           </div>
         </header>
 
