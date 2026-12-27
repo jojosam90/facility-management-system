@@ -42,7 +42,7 @@ export default function GuestsPage() {
   };
 
   return (
-    <Page className="xl:min-h-[44rem]">
+    <Page className="fit:min-h-[44rem]">
       <PageHeader
         title="Guests & visitors"
         subtitle={`Who is in the hotel: staying guests from the ${GUESTS_TODAY.source} (synced ${GUESTS_TODAY.lastSync}), live people counts at each room door, and visitors declared by each department`}
@@ -55,7 +55,7 @@ export default function GuestsPage() {
         <Kpi label="Cost per guest night" value={money(s.perGuest.cost, 2)} icon={Users} tone="var(--s5)" note={`This month: ${fmt(GUEST_NIGHTS)} guest nights in ${fmt(ROOM_NIGHTS)} room nights`} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] xl:grid-rows-1">
+      <div className="grid gap-4 md:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] fit:grid-rows-1">
         <Card title="People in the hotel today" subtitle={`Guests, visitors and staff · ${fmt(PEOPLE_INSIDE_NOW)} in the building now`}>
           <Donut
             format={(v) => `${fmt(v)} people`}

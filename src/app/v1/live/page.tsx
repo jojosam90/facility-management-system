@@ -119,7 +119,7 @@ export default function LivePage() {
       />
 
       {/* Row 1: hero demand + gateway */}
-      <div className="grid gap-4 lg:grid-cols-3 xl:min-h-0 xl:flex-[10] xl:grid-cols-4 xl:grid-rows-1">
+      <div className="grid gap-4 lg:grid-cols-3 fit:min-h-0 xl:flex-[10] xl:grid-cols-4 fit:grid-rows-1">
         <Card
           className="lg:col-span-2 xl:col-span-3"
           title="Whole-hotel demand"
@@ -168,7 +168,7 @@ export default function LivePage() {
         </Card>
 
         <Card title="Gateway & sensors" subtitle="Edge gateway GW-01 · B1 plant room">
-          <dl className="grid grid-cols-2 gap-2.5 text-sm xl:min-h-full xl:grid-rows-3">
+          <dl className="grid grid-cols-2 gap-2.5 text-sm fit:min-h-full fit:grid-rows-3">
             {[
               ["Devices online", `${online} of ${devices.length}`],
               ["Protocols", "Modbus · Wi-Fi · LoRaWAN · Zigbee"],
@@ -187,7 +187,7 @@ export default function LivePage() {
       </div>
 
       {/* Row 2: sub-meters grouped by system, same-type devices side by side */}
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-[10] xl:grid-cols-4 xl:grid-rows-1">
+      <div className="grid gap-4 lg:grid-cols-2 fit:min-h-0 xl:flex-[10] xl:grid-cols-4 fit:grid-rows-1">
         {GROUPS.map((g) => {
           const items = meters.filter((m) => m.group === g.id);
           const total = items.reduce((a, m) => a + last(m.history), 0);
@@ -213,7 +213,7 @@ export default function LivePage() {
                 </span>
               }
             >
-              <div className={`grid gap-2.5 ${items.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"} xl:min-h-[140px] xl:flex-[1_0_auto]`}>
+              <div className={`grid gap-2.5 ${items.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"} fit:min-h-[140px] fit:flex-[1_0_auto]`}>
                 {items.map((m) => (
                   <DeviceTile key={m.id} m={m} />
                 ))}
@@ -378,7 +378,7 @@ function DeviceTile({ m }: { m: Meter }) {
         <span className="text-xs text-ink-2">kW</span>
       </div>
 
-      <div className="relative mt-1 h-10 min-h-7 xl:h-auto xl:flex-1">
+      <div className="relative mt-1 h-10 min-h-7 fit:h-auto fit:flex-1">
         <div className="absolute inset-0">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={m.history.map((y, i) => ({ i, y }))} margin={{ top: 4, right: 4, bottom: 2, left: 0 }}>

@@ -49,7 +49,7 @@ export default function OverviewPage() {
   ];
 
   return (
-    <Page className="xl:min-h-[44rem]">
+    <Page className="fit:min-h-[44rem]">
       <PageHeader
         title="Sustainability overview"
         subtitle={`${PERIOD.short} (${PERIOD.label}) · aligned to the Singapore Green Plan 2030`}
@@ -57,8 +57,8 @@ export default function OverviewPage() {
 
       <Insights items={insights} />
 
-      <div className="grid shrink-0 grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))]">
-        <div className="col-span-2 md:col-span-4 xl:col-span-1">
+      <div className="grid shrink-0 grid-cols-2 gap-3 md:grid-cols-4 3xl:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))]">
+        <div className="col-span-2 md:row-span-2 3xl:col-span-1 3xl:row-span-1">
           <EcoScore score={s.ecoScore} grade={s.ecoGrade} parts={s.ECO} wide />
         </div>
         <Kpi label="Total utility cost" value={money(s.costTotal)} icon={Banknote} tone="var(--s1)" note="Electricity, water and waste" />
@@ -67,7 +67,7 @@ export default function OverviewPage() {
         <Kpi label="Carbon footprint" value={fmt(s.co2Total, 1)} unit="t CO₂e" icon={Factory} tone="var(--s5)" note={`Worth ${money(s.carbonValue)} at S$${settings.carbonPrice}/t · ${fmt(s.avoidedTotal, 1)} t avoided`} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-4 xl:grid-rows-1">
+      <div className="grid gap-4 md:grid-cols-2 3xl:grid-cols-4 fit:3xl:min-h-0 fit:3xl:flex-1 fit:3xl:grid-rows-1">
         <Card title="Where the money goes" subtitle={`${money(s.costTotal)} this month`} action={<More href="/energy">Energy</More>}>
           <Donut
             notes={false}

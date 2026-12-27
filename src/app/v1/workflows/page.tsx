@@ -539,7 +539,7 @@ export default function WorkflowPage() {
         }
       />
 
-      <div className="grid gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(280px,320px)_minmax(0,1fr)_minmax(280px,340px)] xl:grid-rows-1">
+      <div className="grid gap-4 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(280px,320px)_minmax(0,1fr)_minmax(280px,340px)] fit:grid-rows-1">
         {/* ---------- Left: workflow list with status ---------- */}
         <Card title="Your workflows" subtitle={`${list.length} workflows`}>
           <div className="mb-3 grid shrink-0 grid-cols-3 gap-2 text-center">

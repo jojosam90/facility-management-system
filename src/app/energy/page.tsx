@@ -32,7 +32,7 @@ export default function EnergyPage() {
         <Kpi label="Carbon footprint" value={fmt(s.co2Total, 1)} unit="t CO₂e" icon={Factory} tone="var(--s5)" note={`${fmt(s.perGuest.co2Kg, 1)} kg per guest night`} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-3 xl:grid-rows-1">
+      <div className="grid gap-4 md:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-3 fit:grid-rows-1">
         <Card title="What uses the electricity" subtitle={`About ${MEASURED_SHARE}% is measured by sub-meters; the rest is estimated`}>
           <Donut
             format={mwh}
@@ -61,7 +61,7 @@ export default function EnergyPage() {
         </Card>
 
         <Card title="Carbon and carbon credits" subtitle="What the hotel's carbon is worth">
-          <dl className="grid gap-2 text-sm xl:flex-1 xl:auto-rows-fr">
+          <dl className="grid gap-2 text-sm fit:flex-1 fit:auto-rows-fr">
             {[
               { k: "Carbon footprint", v: `${fmt(s.co2Total, 1)} t CO₂e`, icon: Factory },
               { k: `Carbon value at S$${settings.carbonPrice}/t`, v: money(s.carbonValue), icon: Banknote },

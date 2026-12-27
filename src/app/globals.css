@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Fit each page to one screen only when the screen is wide and tall enough;
+   on shorter laptops and phones pages scroll normally. */
+@custom-variant fit (@media (min-width: 112rem) and (min-height: 50rem));
+
+/* 3xl (1792px): wide enough for the dense one-row layouts with v3's large text. */
+@theme {
+  --breakpoint-3xl: 112rem;
+}
+
 /* Light/dark themes. Dark is selected (own steps), not an automatic invert. */
 :root {
   color-scheme: light;

@@ -276,7 +276,7 @@ export default function DevicesPage() {
           <Kpi label="Low battery" value={String(lowBatt)} icon={BatteryLow} tone="var(--s5)" />
         </div>
 
-        <Card className="xl:min-h-0 xl:flex-1">
+        <Card className="fit:min-h-0 fit:flex-1">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <label className="flex flex-1 items-center gap-2 rounded-lg border border-line px-3 py-2 focus-within:border-brand">
               <Search className="size-4 text-ink-3" />
@@ -295,7 +295,7 @@ export default function DevicesPage() {
           </div>
 
           {/* Desktop table */}
-          <div className="mt-4 hidden min-h-0 overflow-auto md:block xl:flex-1">
+          <div className="mt-4 hidden min-h-0 overflow-auto md:block fit:flex-1">
             <table className="w-full text-sm">
               <thead className="sticky top-0 z-10 bg-surface text-xs text-ink-2">
                 <tr className="border-b border-line text-left">

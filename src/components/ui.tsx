@@ -5,11 +5,11 @@ import type { Severity } from "@/lib/data";
 
 /**
  * Page wrapper. On desktop (xl+, 1280px) the page is exactly one screen tall: rows that
- * use `xl:flex-1 xl:min-h-0` share the leftover height, so nothing scrolls.
+ * use `fit:flex-1 fit:min-h-0` share the leftover height, so nothing scrolls.
  * On phones it scrolls normally.
  */
 export function Page({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`flex flex-col gap-4 xl:h-[max(calc(100dvh-6.25rem),34rem)] ${className}`}>{children}</div>;
+  return <div className={`flex flex-col gap-4 fit:h-[max(calc(100dvh-6.25rem),34rem)] ${className}`}>{children}</div>;
 }
 
 /** Chart area: fixed height on phones, fills its card on desktop. */
@@ -17,7 +17,7 @@ export function ChartBox({ children, className = "", mobileHeight = "h-64" }: { 
   // Absolute inner box: the chart takes exactly the space it is given and never
   // pushes its parent taller (avoids feedback loops with ResizeObserver).
   return (
-    <div className={`relative ${mobileHeight} min-h-0 xl:h-auto xl:min-h-[120px] xl:flex-1 ${className}`}>
+    <div className={`relative ${mobileHeight} min-h-0 fit:h-auto fit:min-h-[120px] fit:flex-1 ${className}`}>
       <div className="absolute inset-0">{children}</div>
     </div>
   );
@@ -69,7 +69,7 @@ export function Card({
           {action && <div className="shrink-0">{action}</div>}
         </header>
       )}
-      <div className={`flex min-h-0 flex-1 flex-col p-4 md:px-5 xl:overflow-y-auto ${bodyClassName}`}>{children}</div>
+      <div className={`flex min-h-0 flex-1 flex-col p-4 md:px-5 fit:overflow-y-auto ${bodyClassName}`}>{children}</div>
     </section>
   );
 }
@@ -312,7 +312,7 @@ export function DataTable({
   rows: Record<string, React.ReactNode>[];
 }) {
   return (
-    <div className="max-h-80 overflow-auto xl:max-h-none xl:min-h-0 xl:flex-1">
+    <div className="max-h-80 overflow-auto fit:max-h-none fit:min-h-0 fit:flex-1">
       <table className="w-full text-sm">
         <thead className="sticky top-0 bg-surface text-xs text-ink-2">
           <tr>

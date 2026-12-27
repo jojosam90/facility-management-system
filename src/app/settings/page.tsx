@@ -23,7 +23,7 @@ const FACTORS: Field[] = [
 function Fields({ fields }: { fields: Field[] }) {
   const { settings, updateSettings } = useApp();
   return (
-    <div className="divide-y divide-line xl:flex xl:flex-1 xl:flex-col xl:justify-evenly">
+    <div className="divide-y divide-line xl:flex fit:flex-1 xl:flex-col xl:justify-evenly">
       {fields.map((f) => (
         <label key={f.key} className="grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-x-3 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_7.5rem_7.5rem]">
           <span className="min-w-0">
@@ -49,12 +49,12 @@ export default function SettingsPage() {
   return (
     <Page>
       <PageHeader title="Settings" subtitle="Prices and carbon factors used on every page, and what the numbers mean." />
-      <div className="grid gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-2 xl:grid-rows-1">
-        <div className="flex flex-col gap-4 xl:min-h-0">
-          <Card title="Prices" className="xl:flex-1">
+      <div className="grid gap-4 fit:min-h-0 fit:flex-1 xl:grid-cols-2 fit:grid-rows-1">
+        <div className="flex flex-col gap-4 fit:min-h-0">
+          <Card title="Prices" className="fit:flex-1">
             <Fields fields={PRICES} />
           </Card>
-          <Card title="Carbon factors" subtitle="CO₂e for each unit used" className="xl:flex-1">
+          <Card title="Carbon factors" subtitle="CO₂e for each unit used" className="fit:flex-1">
             <Fields fields={FACTORS} />
           </Card>
         </div>

@@ -137,7 +137,7 @@ export default function AgentPage() {
         <Kpi label="Fallback rules used" value="1" icon={LifeBuoy} tone="var(--s4)" note="6 min today at 02:00 (agent update)" />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] xl:grid-rows-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] fit:grid-rows-[minmax(0,1.15fr)_minmax(0,1fr)]">
         {/* 1. Approval queue */}
         <Card title="Needs your approval" subtitle="High-impact changes the agent wants to make">
           {approvals.length === 0 ? (

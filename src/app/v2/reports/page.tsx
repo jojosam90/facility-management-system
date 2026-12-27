@@ -197,9 +197,9 @@ export default function ReportsPage() {
       </div>
 
       {tab === "custom" && (
-      <div className="grid gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(300px,360px)_minmax(0,1fr)] xl:grid-rows-1">
+      <div className="grid gap-4 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(300px,360px)_minmax(0,1fr)] fit:grid-rows-1">
       {/* ---------------- Builder ---------------- */}
-      <Card className="print:hidden xl:min-h-0" bodyClassName="gap-5 xl:overflow-y-auto">
+      <Card className="print:hidden fit:min-h-0" bodyClassName="gap-5 fit:overflow-y-auto">
         <fieldset>
           <legend className="mb-2 text-sm font-semibold">1. What do you want to report on?</legend>
           <div className="grid gap-2 sm:grid-cols-3 xl:grid-cols-1">
@@ -261,7 +261,7 @@ export default function ReportsPage() {
             </button>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-md xl:max-w-none">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-md fit:max-w-none">
             <label className="flex flex-col gap-1">
               <span className="text-xs font-medium text-ink-2">From</span>
               <input
@@ -301,7 +301,7 @@ export default function ReportsPage() {
 
       {/* ---------------- Preview ---------------- */}
       {report && (
-        <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface print:border-0 xl:min-h-0">
+        <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface print:border-0 fit:min-h-0">
           <header className="flex shrink-0 flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between md:px-5">
             <div>
               <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-brand">
@@ -323,7 +323,7 @@ export default function ReportsPage() {
             </div>
           </header>
 
-          <div className="flex min-h-0 flex-1 flex-col gap-4 p-4 md:p-5 xl:overflow-y-auto">
+          <div className="flex min-h-0 flex-1 flex-col gap-4 p-4 md:p-5 fit:overflow-y-auto">
             {/* KPIs */}
             <div className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4">
               {type === "energy" && (
@@ -353,7 +353,7 @@ export default function ReportsPage() {
             </div>
 
             {/* Chart + breakdown */}
-            <div className={`${view === "chart" ? "grid" : "hidden"} gap-5 print:grid xl:min-h-0 xl:flex-1 xl:grid-cols-3 xl:grid-rows-1`}>
+            <div className={`${view === "chart" ? "grid" : "hidden"} gap-5 print:grid fit:min-h-0 fit:flex-1 xl:grid-cols-3 fit:grid-rows-1`}>
               <div className="flex min-h-0 flex-col xl:col-span-2">
                 <h3 className="text-base font-semibold">{report.buckets.grain} {type === "water" ? "water use (m³)" : type === "carbon" ? "emissions (kg CO₂)" : "energy by category (kWh)"}</h3>
                 {type === "energy" ? (
@@ -389,7 +389,7 @@ export default function ReportsPage() {
                   </ChartBox>
                 )}
               </div>
-              <div className="min-h-0 xl:overflow-y-auto">
+              <div className="min-h-0 fit:overflow-y-auto">
                 <h3 className="mb-3 text-base font-semibold">{type === "water" ? "Highlights" : "Breakdown by category"}</h3>
                 {type === "water" ? (
                   <ul className="flex flex-col gap-2 text-sm">
@@ -425,9 +425,9 @@ export default function ReportsPage() {
             </div>
 
             {/* Details table */}
-            <div className={`${view === "table" ? "flex" : "hidden"} min-h-0 flex-col print:block xl:flex-1`}>
+            <div className={`${view === "table" ? "flex" : "hidden"} min-h-0 flex-col print:block fit:flex-1`}>
               <div className="contents">
-                <div className="max-h-96 min-h-0 overflow-auto rounded-xl border border-line print:max-h-none xl:max-h-none xl:flex-1">
+                <div className="max-h-96 min-h-0 overflow-auto rounded-xl border border-line print:max-h-none fit:max-h-none fit:flex-1">
                   <table className="w-full text-sm">
                     <thead className="sticky top-0 bg-surface-2 text-xs text-ink-2">
                       <tr>
@@ -483,7 +483,7 @@ export default function ReportsPage() {
 
       {/* ---------------- Scheduled + AI ---------------- */}
       {tab === "scheduled" && (
-      <div className="grid gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-2 xl:grid-rows-1">
+      <div className="grid gap-4 fit:min-h-0 fit:flex-1 xl:grid-cols-2 fit:grid-rows-1">
         <Card title="Scheduled reports" subtitle="Sent automatically by email" className="print:hidden">
           <ul className="flex flex-col divide-y divide-line">
             {schedules.map((t) => (

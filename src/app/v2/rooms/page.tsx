@@ -82,7 +82,7 @@ export default function RoomsPage() {
         <Kpi icon={Zap} tone="#6a4ce2" label={`Level ${floor} today`} value={fmt(f.kwh)} unit="kWh" />
       </div>
 
-      <Card className="xl:min-h-0 xl:flex-1" bodyClassName="pt-3">
+      <Card className="fit:min-h-0 fit:flex-1" bodyClassName="pt-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 flex-col gap-1">
           <span className="text-xs font-medium text-ink-2">1. Choose a floor · the orange number = rooms wasting energy</span>
@@ -157,7 +157,7 @@ export default function RoomsPage() {
 
         <p className="mt-3 shrink-0 text-xs font-medium text-ink-2">3. Tap a room to see details, notify housekeeping or turn the A/C down.</p>
 
-        <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-10 xl:flex-1 xl:auto-rows-[minmax(112px,1fr)]">
+        <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-10 fit:flex-1 xl:auto-rows-[minmax(112px,1fr)]">
           {visible.map((r) => {
             const s = roomStyle(r);
             const done = actioned[r.id];

@@ -41,7 +41,7 @@ export default function WastePage() {
         <Kpi label="Waste collection cost" value={money(s.cost.waste)} icon={Banknote} tone="var(--s5)" note={`S$${settings.wasteCostPerTonne} per tonne`} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,0.9fr)] xl:grid-rows-1">
+      <div className="grid gap-4 md:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,0.9fr)] fit:grid-rows-1">
         <Card title="Waste by type" subtitle="Can it be recycled?">
           <Donut
             format={(v) => `${fmt(v)} kg`}
@@ -86,27 +86,27 @@ export default function WastePage() {
         </Card>
 
         <Card title="Add waste figures" subtitle="From the weighbridge or contractor's monthly report">
-          <form onSubmit={add} className="grid gap-3">
-            <label className="grid gap-1 text-sm">
+          <form onSubmit={add} className="grid grid-cols-[minmax(0,1fr)] gap-3">
+            <label className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1 text-sm">
               <span className="font-medium">Waste stream</span>
               <select
                 value={pick}
                 onChange={(e) => setPick(e.target.value)}
-                className="rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand"
+                className="w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand"
               >
                 {streams.map((w) => (
                   <option key={w.stream}>{w.stream}</option>
                 ))}
               </select>
             </label>
-            <label className="grid gap-1 text-sm">
+            <label className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1 text-sm">
               <span className="font-medium">Weight (kg)</span>
               <input
                 inputMode="decimal"
                 value={kg}
                 onChange={(e) => setKg(e.target.value.replace(/[^\d.]/g, ""))}
                 placeholder="e.g. 250"
-                className="rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand"
+                className="w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand"
               />
             </label>
             <Button variant="primary" type="submit" disabled={!Number(kg)}>

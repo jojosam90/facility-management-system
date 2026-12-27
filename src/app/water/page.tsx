@@ -47,7 +47,7 @@ export default function WaterPage() {
   ];
 
   return (
-    <Page className="xl:min-h-[44rem]">
+    <Page className="fit:min-h-[44rem]">
       <PageHeader
         title="Water"
         subtitle={`${PERIOD.short} (${PERIOD.label}) · water used, wasted and saved, what it costs, and leaks being fixed`}
@@ -62,7 +62,7 @@ export default function WaterPage() {
         <Kpi label="Saved by repairs" value={fmt(WATER.saved)} unit="m³" icon={PiggyBank} tone="var(--s4)" note={`${money(s.waterCost.saved)} not spent this month`} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-3 xl:grid-rows-1">
+      <div className="grid gap-4 md:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-3 fit:grid-rows-1">
         <Card title="Used, wasted and saved" subtitle="Water this month, in m³ and S$">
           <Donut
             format={(v) => `${fmt(v)} m³`}

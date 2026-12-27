@@ -77,7 +77,7 @@ export default function EnergyMixPage() {
         <Kpi label="Battery charge" value={scope === "full" ? `${MIX_TODAY.soc}%` : "—"} icon={BatteryCharging} tone="var(--s4)" note={scope === "full" ? "Discharges 18:00–22:00 peak" : "Not tracked"} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.95fr)] xl:grid-rows-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.95fr)] fit:grid-rows-[minmax(0,1.25fr)_minmax(0,1fr)]">
         {/* 1. Supply vs load */}
         <Card
           className="lg:col-span-2"

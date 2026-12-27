@@ -63,9 +63,9 @@ export function Donut({
   };
 
   return (
-    <div className={`flex gap-4 ${layout === "side" ? "flex-col items-center sm:flex-row" : "flex-col items-center"} ${fill ? "xl:min-h-min xl:flex-1" : ""}`}>
-      <div className={fill ? "flex w-full shrink-0 justify-center xl:min-h-48 xl:flex-1 xl:[container-type:size]" : "contents"}>
-      <div className={`relative shrink-0 ${size ?? "aspect-square w-full max-w-60 xl:max-w-none xl:w-[min(100cqw,100cqh)]"}`}>
+    <div className={`flex gap-4 ${layout === "side" ? "flex-col items-center sm:flex-row" : "flex-col items-center"} ${fill ? "fit:min-h-min fit:flex-1" : ""}`}>
+      <div className={fill ? "flex w-full shrink-0 justify-center fit:min-h-48 fit:flex-1 fit:[container-type:size]" : "contents"}>
+      <div className={`relative shrink-0 ${size ?? "aspect-square w-full max-w-60 fit:max-w-none fit:w-[min(100cqw,100cqh)]"}`}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie

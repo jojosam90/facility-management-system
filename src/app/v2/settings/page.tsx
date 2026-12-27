@@ -75,12 +75,12 @@ export default function SettingsPage() {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-3">
         {/* Column 1 */}
-        <div className="flex min-h-0 flex-col gap-4 xl:overflow-y-auto">
+        <div className="flex min-h-0 flex-col gap-4 fit:overflow-y-auto">
           {group("Tariffs")}
           <Card
-            className="xl:min-h-[200px] xl:flex-1"
+            className="fit:min-h-[200px] fit:flex-1"
             title="Users & access"
             action={
               <Button variant="ghost" className="-my-1">
@@ -104,13 +104,13 @@ export default function SettingsPage() {
         </div>
 
         {/* Column 2 */}
-        <div className="flex min-h-0 flex-col gap-4 xl:overflow-y-auto">
+        <div className="flex min-h-0 flex-col gap-4 fit:overflow-y-auto">
           {group("Targets")}
           {group("Alert rules")}
         </div>
 
         {/* Column 3 */}
-        <div className="flex min-h-0 flex-col gap-4 xl:overflow-y-auto lg:col-span-2 xl:col-span-1">
+        <div className="flex min-h-0 flex-col gap-4 fit:overflow-y-auto lg:col-span-2 xl:col-span-1">
           <Card title="Property">
             <dl className="grid grid-cols-2 gap-3 text-sm">
               {[
@@ -129,7 +129,7 @@ export default function SettingsPage() {
             </dl>
           </Card>
 
-          <Card className="xl:min-h-[220px] xl:flex-1" title="Notifications" subtitle="How alerts and reports reach your team">
+          <Card className="fit:min-h-[220px] fit:flex-1" title="Notifications" subtitle="How alerts and reports reach your team">
             <ul className="flex min-h-0 flex-col gap-3 overflow-y-auto">
               {CHANNELS.map((c) => {
                 const on = channels[c.id];

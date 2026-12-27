@@ -149,7 +149,7 @@ function Area({
 }) {
   const ok = goals.every((g) => g.onTrack);
   return (
-    <section className={`flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 xl:min-h-0 xl:overflow-y-auto print:break-inside-avoid ${className}`}>
+    <section className={`flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 fit:min-h-0 fit:overflow-y-auto print:break-inside-avoid ${className}`}>
       <header className="flex items-center gap-2">
         <span className="grid size-8 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, ${tone} 14%, transparent)`, color: tone }}>
           <Icon className="size-[18px]" />
@@ -191,19 +191,19 @@ export default function ReportPage() {
   const carbon = by("Carbon")[0];
 
   return (
-    <Page className="report-print xl:min-h-[44rem] print:h-auto print:gap-3">
+    <Page className="report-print fit:min-h-[44rem] print:h-auto print:gap-3">
       <PageHeader
         title="Green Plan 2030 report"
         subtitle={`${HOTEL.name} · ${PERIOD.label} · are energy, water and waste on track for the Singapore Green Plan 2030?`}
         actions={
-          <Button onClick={() => window.print()} className="print:hidden">
+          <Button onClick={() => window.print()} className="whitespace-nowrap print:hidden">
             <Printer className="size-4" /> Print or save as PDF
           </Button>
         }
       />
 
       {/* Verdict */}
-      <section className="grid shrink-0 gap-3 rounded-2xl border border-line bg-surface p-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-6">
+      <section className="grid shrink-0 gap-3 rounded-2xl border border-line bg-surface p-4 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:items-center xl:gap-6 print:grid-cols-[auto_minmax(0,1fr)_auto] print:items-center print:gap-6">
         <div className="flex items-baseline gap-1.5">
           <span className="text-4xl font-bold tabular">{onTrack}</span>
           <span className="text-lg text-ink-2">of {s.GREEN_PLAN.length} goals on track</span>
@@ -238,7 +238,7 @@ export default function ReportPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-4 xl:grid-rows-1 print:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 3xl:grid-cols-4 fit:3xl:min-h-0 fit:3xl:flex-1 fit:3xl:grid-rows-1 print:grid-cols-4">
         <Area title="Energy" icon={Zap} tone="var(--s1)" goals={by("Energy")} className="md:col-span-2">
           <Facts
             items={[

@@ -57,7 +57,7 @@ export default function DictionaryPage() {
         <Kpi label="Data schema" value="1 table" icon={Database} tone="var(--s1)" note="All utilities, one reading format" />
       </div>
 
-      <div className="grid gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] fit:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card
           className="xl:row-span-2"
           title="Terms and definitions"

@@ -64,7 +64,7 @@ export default function AnalysisPage() {
         <Kpi label="Highest peak" value={fmt(maxPeak)} unit="kW" icon={TrendingUp} tone="#6a4ce2" />
       </div>
 
-      <div className="grid gap-4 xl:min-h-[230px] xl:flex-1 xl:grid-cols-3 xl:grid-rows-1">
+      <div className="grid gap-4 fit:min-h-[230px] fit:flex-1 xl:grid-cols-3 fit:grid-rows-1">
         <Card className="xl:col-span-2" title="Daily energy by category" subtitle="kWh per day" action={<ViewToggle value={view} onChange={setView} />}>
           {view === "chart" ? (
             <>
@@ -86,13 +86,13 @@ export default function AnalysisPage() {
         </Card>
 
         <Card title="Share by category" subtitle={`Last ${range} days`}>
-          <div className="min-h-0 xl:my-auto xl:overflow-y-auto">
+          <div className="min-h-0 xl:my-auto fit:overflow-y-auto">
             <ShareBars items={byCat} />
           </div>
         </Card>
       </div>
 
-      <div className="grid gap-4 xl:min-h-[180px] xl:shrink xl:grid-cols-2 xl:grid-rows-1">
+      <div className="grid gap-4 fit:min-h-[180px] xl:shrink xl:grid-cols-2 fit:grid-rows-1">
         <Card title="When is energy used?" subtitle="Average kW by hour and weekday, last 4 weeks">
           <div className="overflow-x-auto">
             <div className="min-w-[560px]">

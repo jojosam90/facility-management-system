@@ -120,7 +120,7 @@ export function RoomOccupancy({ live, settings }: { live: LiveRooms; settings: S
       </ul>
 
       {/* Rooms on the chosen floor: click to zoom in */}
-      <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-5 xl:min-h-min xl:flex-1 xl:auto-rows-fr">
+      <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-5 fit:min-h-min fit:flex-1 fit:auto-rows-fr">
         {byFloor.get(floor)!.map((r) => {
           const flag = roomFlag(r);
           const F = FLAG[flag];

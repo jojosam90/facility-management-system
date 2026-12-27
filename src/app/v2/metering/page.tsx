@@ -68,7 +68,7 @@ export default function MeteringPage() {
         <Kpi label="Phase 1 meter budget" value={money(PHASE1_COST)} icon={Receipt} tone="var(--s4)" note={`${phase1.length} work packages, installed in ~2 weeks`} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] xl:grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] fit:grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)]">
         {/* 1. Coverage by load group */}
         <Card title={`Measured vs blind, by load group · ${coverage}% measured`} subtitle={when === "now" ? "Today" : "After Phase 1 meters are installed"}>
           <div className="mb-2 shrink-0">

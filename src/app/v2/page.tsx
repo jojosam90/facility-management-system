@@ -103,7 +103,7 @@ export default function OverviewPage() {
       </div>
 
       {/* Row A: 55% of the remaining height */}
-      <div className="grid gap-4 xl:min-h-0 xl:flex-[11] xl:grid-cols-3 xl:grid-rows-1">
+      <div className="grid gap-4 fit:min-h-0 xl:flex-[11] xl:grid-cols-3 fit:grid-rows-1">
         <Card
           className="xl:col-span-2"
           title="Load profile today"
@@ -206,7 +206,7 @@ export default function OverviewPage() {
       </div>
 
       {/* Row B: 45% of the remaining height */}
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-[9] xl:grid-cols-3 xl:grid-rows-1">
+      <div className="grid gap-4 lg:grid-cols-2 fit:min-h-0 xl:flex-[9] xl:grid-cols-3 fit:grid-rows-1">
         <Card
           title="Last 7 days"
           subtitle={`${fmt(weekTotal / 1000, 1)} MWh · ${money(weekTotal * settings.tariff)} in total`}
@@ -238,7 +238,7 @@ export default function OverviewPage() {
             </Link>
           }
         >
-          <ul className="flex flex-col gap-2.5 xl:min-h-full xl:justify-between xl:gap-2">
+          <ul className="flex flex-col gap-2.5 fit:min-h-full xl:justify-between xl:gap-2">
             {users.map((u) => (
               <li key={u.name}>
                 <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
@@ -257,7 +257,7 @@ export default function OverviewPage() {
         </Card>
 
         <Card title="Today at a glance" className="lg:col-span-2 xl:col-span-1">
-          <div className="grid grid-cols-2 gap-3 xl:min-h-full xl:grid-rows-2">
+          <div className="grid grid-cols-2 gap-3 fit:min-h-full fit:grid-rows-2">
             {glance.map((g) => (
               <Link
                 key={g.label}

@@ -145,7 +145,7 @@ export default function WaterPage() {
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1.1fr)] xl:grid-rows-2">
+      <div className="grid gap-4 lg:grid-cols-2 fit:min-h-0 fit:flex-1 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1.1fr)] fit:grid-rows-2">
         {/* 1. Today vs a normal day */}
         <Card
           title="Today vs a normal day"
@@ -358,7 +358,7 @@ export default function WaterPage() {
 
         {/* 4. Where the water goes */}
         <Card title="Where the water goes" subtitle="Yesterday, by area">
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start xl:min-h-0">
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start fit:min-h-0">
             <div className="relative aspect-square w-40 shrink-0 xl:w-[min(9.5rem,40%)]">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
