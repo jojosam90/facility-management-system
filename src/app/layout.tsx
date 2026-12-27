@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EnergyLens · Hotel Energy Management",
-  description: "Monitor, analyse and reduce hotel electricity and water usage.",
+  title: "Hospitality Energy & Sustainability Platform",
+  description: "Monitor, analyse and reduce hotel energy and water use, with solar, battery and ESG reporting.",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "EnergyLens", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "HESP", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -38,7 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      {/* Browser extensions (e.g. Grammarly) add attributes to <body> before React loads; ignore those differences. */}
+      <body suppressHydrationWarning>
         <Providers>
           <Shell>{children}</Shell>
         </Providers>

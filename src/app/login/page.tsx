@@ -1,15 +1,26 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Eye, EyeOff, Loader2, Zap } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, GitCompareArrows, Leaf, Loader2 } from "lucide-react";
 import { DEFAULT_LOGIN, signIn, useUser } from "@/lib/auth";
 import { HOTEL } from "@/lib/data";
+import { APP_NAME, APP_SHORT, SHOW_OLD_VERSIONS, VERSION, VERSIONS } from "@/lib/v2";
 
 const FEATURES = [
-  { title: "See energy and water live", text: "Every meter in the hotel, refreshed every 3 seconds, on any device." },
-  { title: "Find waste room by room", text: "Spot empty rooms with the A/C on, leaks at night and inefficient chillers." },
-  { title: "Let AI workflows act for you", text: "Build IF / ELSE rules in plain English to alert staff and adjust devices." },
+  {
+    title: "Energy, water and waste in one place",
+    text: "Simple pie charts for cost, carbon, water and waste, with an eco score out of 10.",
+  },
+  {
+    title: "Know the cost per guest",
+    text: "Utility cost per guest night, with guests, door counts and visitors in one view.",
+  },
+  {
+    title: "Aligned to Green Plan 2030",
+    text: "Carbon, solar credits, water saved and waste recycled, in a one-page report.",
+  },
 ];
 
 export default function LoginPage() {
@@ -21,14 +32,16 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Already signed in → go straight to the dashboard.
+  // Already signed in → go straight to the dashboard (unless a log-in is in progress).
   useEffect(() => {
-    if (user) router.replace("/");
-  }, [user, router]);
+    if (user && !busy) router.replace("/");
+  }, [user, busy, router]);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const [target, setTarget] = useState<string>("/");
+
+  const logIn = (to: string) => {
     setError(null);
+    setTarget(to);
     setBusy(true);
     setTimeout(() => {
       const err = signIn(username, password);
@@ -36,13 +49,17 @@ export default function LoginPage() {
         setError(err);
         setBusy(false);
       } else {
-        router.replace("/");
+        router.replace(to);
       }
     }, 500);
   };
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    logIn("/");
+  };
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
+    <div className="grid min-h-dvh overflow-x-clip lg:grid-cols-[1.1fr_1fr]">
       {/* Brand panel */}
       <section className="relative overflow-hidden bg-[linear-gradient(135deg,#1b64be_0%,#1f7fd8_45%,#00a58e_100%)] px-6 py-8 text-white sm:px-10 lg:px-14 lg:py-12">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-white/10 blur-2xl" />
@@ -51,21 +68,17 @@ export default function LoginPage() {
         <div className="relative flex h-full flex-col">
           <div className="flex items-center gap-3">
             <span className="grid size-12 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-              <Zap className="size-6" strokeWidth={2.5} />
+              <Leaf className="size-6" strokeWidth={2.5} />
             </span>
             <div>
-              <div className="text-2xl font-semibold tracking-tight">EnergyLens</div>
-              <div className="text-xs font-medium uppercase tracking-[0.14em] text-white/80">Hotel energy &amp; facilities</div>
+              <div className="text-xl font-semibold leading-tight tracking-tight sm:text-2xl">{APP_NAME}</div>
+              <div className="text-xs font-medium uppercase tracking-[0.14em] text-white/80">{APP_SHORT} · for hotels</div>
             </div>
           </div>
 
           <div className="my-10 lg:my-auto">
-            <h1 className="max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              Cut hotel energy waste, room by room.
-            </h1>
-            <p className="mt-5 max-w-lg text-base text-white/85 sm:text-lg">
-              Live electricity and water use, waste alerts and automated workflows for {HOTEL.name}.
-            </p>
+            <h1 className="max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Cut hotel energy waste, room by room.</h1>
+            <p className="mt-5 max-w-lg text-base text-white/85 sm:text-lg">Energy, water, waste and carbon for {HOTEL.name}, made simple for management.</p>
 
             <ul className="mt-10 hidden space-y-6 sm:block">
               {FEATURES.map((f) => (
@@ -140,11 +153,49 @@ export default function LoginPage() {
             disabled={busy}
             className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-4 text-lg font-medium text-white shadow-sm transition hover:opacity-90 disabled:opacity-70"
           >
-            {busy && <Loader2 className="size-5 animate-spin" />}
-            {busy ? "Logging in…" : "Log in"}
+            {busy && target === "/" && <Loader2 className="size-5 animate-spin" />}
+            {busy && target === "/" ? "Logging in…" : "Log in"}
           </button>
 
           <p className="mt-6 text-center text-sm text-ink-3">Your account details are already filled in. Just press Log in.</p>
+
+          {SHOW_OLD_VERSIONS && (
+            <>
+              <Link href="/versions" className="group mt-8 flex items-center gap-3 rounded-xl border border-line px-4 py-3 transition hover:border-brand hover:bg-brand-soft">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand">
+                  <GitCompareArrows className="size-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold">Version {VERSION.current}</span>
+                  <span className="block text-xs text-ink-2">Released {VERSION.released} · compare versions 1.0, 2.0 and 3.0</span>
+                </span>
+                <ArrowRight className="size-4 text-ink-3 transition group-hover:translate-x-0.5 group-hover:text-brand" />
+              </Link>
+
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {VERSIONS.map((b) => {
+                  const latest = b.id === VERSION.current;
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      disabled={busy}
+                      onClick={() => logIn(b.home)}
+                      className={`flex flex-col items-center justify-center rounded-xl border px-2 py-3 text-center transition disabled:opacity-60 ${
+                        latest ? "border-brand bg-brand-soft text-brand hover:opacity-90" : "border-line hover:border-brand hover:bg-surface-2"
+                      }`}
+                    >
+                      <span className="flex items-center gap-1.5 text-sm font-semibold">
+                        {busy && target === b.home && <Loader2 className="size-4 animate-spin" />}
+                        Version {b.id}
+                      </span>
+                      <span className="text-xs leading-snug text-ink-2">{b.sub}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </form>
       </section>
     </div>

@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react";
 const KEY = "energylens-user";
 
 /** Pre-filled account so the login page only needs one click. */
-export const DEFAULT_LOGIN = { username: "facility.manager", password: "EnergyLens2026" };
+export const DEFAULT_LOGIN = { username: "facility.manager", password: "Hesp2026" };
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());

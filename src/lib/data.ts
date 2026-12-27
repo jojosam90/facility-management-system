@@ -27,6 +27,11 @@ export const DEFAULT_SETTINGS = {
   waterTariff: 2.74, // S$ per m3
   vacantAcMinutes: 30,
   anomalyThreshold: 20, // % above baseline
+  // Version 3 (Green Plan 2030 view). Estimates; confirm with the hotel.
+  carbonPrice: 45, // S$ per tonne CO2e (SG carbon tax 2026–27), used as a shadow price
+  waterEmission: 0.35, // kg CO2e per m³ supplied (estimate)
+  wasteEmission: 0.45, // kg CO2e per kg general waste incinerated (estimate)
+  wasteCostPerTonne: 160, // S$ per tonne collected
 };
 export type Settings = typeof DEFAULT_SETTINGS;
 

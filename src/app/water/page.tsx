@@ -1,274 +1,138 @@
 "use client";
 
-import { useId, useState } from "react";
-import {
-  Area,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ComposedChart,
-  Line,
-  Pie,
-  PieChart,
-  ReferenceArea,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { BedDouble, ChefHat, Droplets, Gauge, MoonStar, MoreHorizontal, Shirt, Waves } from "lucide-react";
-import { Card, ChartBox, ChartTooltip, DataTable, Kpi, Legend, Page, PageHeader, ViewToggle } from "@/components/ui";
-import { NOW, daily, fmt, money, waterHourly } from "@/lib/data";
+import { AlertTriangle, CheckCircle2, Droplets, HandCoins, PiggyBank, Receipt, Target, Users, Wrench } from "lucide-react";
+import { Card, Kpi, Page, PageHeader } from "@/components/ui";
+import { Donut } from "@/components/donut";
+import { Insights } from "@/components/insights";
 import { useApp } from "@/components/providers";
-
-const axis = { tickLine: false, axisLine: false } as const;
-
-/** Daily water target for the property (m³/day). */
-const DAILY_TARGET = 155;
-/** Normal overnight flow when nothing is leaking (m³/h). */
-const NORMAL_NIGHT = 2.2;
-
-const gauss = (x: number, mu: number, sigma: number) => Math.exp(-((x - mu) ** 2) / (2 * sigma ** 2));
-const typicalAt = (h: number) => +(2.2 + 6.5 * gauss(h, 8, 1.6) + 5.5 * gauss(h, 20.5, 2) + 2 * gauss(h, 13, 2)).toFixed(2);
-
-const flow = waterHourly.map((h, i) => ({ label: h.label, today: h.m3, typical: typicalAt(i) }));
-
-const zones = [
-  { zone: "Guest rooms", detail: "Showers, taps, toilets (risers L1–L10)", m3: 58.4, color: "var(--s1)", icon: BedDouble },
-  { zone: "Kitchen", detail: "Dishwashing, prep, ice machines", m3: 17.9, color: "var(--s2)", icon: ChefHat },
-  { zone: "Laundry", detail: "Washers for linen and towels", m3: 15.7, color: "var(--s3)", icon: Shirt },
-  { zone: "Pool & spa", detail: "Top-up, backwash, showers", m3: 8.9, color: "var(--s4)", icon: Waves },
-  { zone: "Other", detail: "Cooling tower, landscape, common areas", m3: 11.2, color: "var(--s5)", icon: MoreHorizontal },
-];
-const zoneTotal = zones.reduce((a, z) => a + z.m3, 0);
+import { fmt, money } from "@/lib/data";
+import { LEAKS, WATER_CHARGES } from "@/lib/v2";
+import { PERIOD, WATER, summarize } from "@/lib/v3";
 
 export default function WaterPage() {
   const { settings } = useApp();
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const [view, setView] = useState<"chart" | "table">("chart");
-  const [hoverZone, setHoverZone] = useState<number | null>(null);
-  const today = daily[daily.length - 1];
-  const yday = daily[daily.length - 2];
-  const nightMin = Math.min(...waterHourly.slice(1, 5).map((h) => h.m3 ?? 99));
-  const nightExtra = Math.max(0, nightMin - NORMAL_NIGHT);
-  const last29 = daily.slice(0, -1).map((d) => ({ label: d.label, m3: d.waterM3 }));
-  const overDays = last29.filter((d) => d.m3 > DAILY_TARGET).length;
-  const usedSoFar = waterHourly.slice(0, NOW.hour + 1).reduce((a, h) => a + (h.m3 ?? 0), 0);
-  const typicalSoFar = flow.slice(0, NOW.hour + 1).reduce((a, h) => a + h.typical, 0);
-  const vsTypical = ((usedSoFar - typicalSoFar) / typicalSoFar) * 100;
+  const s = summarize(settings);
+  const scale = settings.waterTariff / WATER_CHARGES.reduce((a, c) => a + c.perM3, 0);
+  const openPerMonth = WATER.openLossPerDay * 30 * settings.waterTariff;
+  const openLeaks = LEAKS.filter((l) => l.status !== "fixed").length;
+  const target = 500; // Green Plan goal: litres per guest night
+  const gap = Math.round(s.perGuest.litres - target);
+  const topCharge = WATER_CHARGES[0];
+
+  const insights = [
+    {
+      icon: AlertTriangle,
+      tone: "var(--s2)",
+      title: `Leaks cost ~${money(openPerMonth)}/month`,
+      text: `${openLeaks} open, ${fmt(WATER.openLossPerHour * 1000)} L lost per hour. Fix ${WATER.worstLeak.location.split(" (")[0]} first.`,
+    },
+    {
+      icon: Users,
+      tone: "var(--s1)",
+      title: `${fmt(s.perGuest.litres)} L per guest night`,
+      text: gap > 0 ? `${fmt(gap)} L above the ${target} L Green Plan goal.` : `Within the ${target} L Green Plan goal.`,
+    },
+    {
+      icon: PiggyBank,
+      tone: "var(--s3)",
+      title: `Repairs saved ${money(s.waterCost.saved)}`,
+      text: `${fmt(WATER.saved)} m³ not wasted this month after leaks were fixed.`,
+    },
+    {
+      icon: Target,
+      tone: "var(--s5)",
+      title: `${topCharge.item} is ${Math.round((topCharge.perM3 / WATER_CHARGES.reduce((a, c) => a + c.perM3, 0)) * 100)}% of the bill`,
+      text: "Every m³ saved also cuts the tax and sewerage fee.",
+    },
+  ];
 
   return (
-    <Page>
+    <Page className="xl:min-h-[44rem]">
       <PageHeader
         title="Water"
-        subtitle="How much water the hotel uses, what it costs, where it goes, and whether anything is leaking. Readings come from smart flow meters and pressure sensors linked wirelessly (LoRaWAN)."
+        subtitle={`${PERIOD.short} (${PERIOD.label}) · water used, wasted and saved, what it costs, and leaks being fixed`}
       />
 
+      <Insights items={insights} />
+
       <div className="grid shrink-0 grid-cols-2 gap-3 md:grid-cols-4">
-        <Kpi label="Water used today" value={fmt(today.waterM3, 1)} unit="m³" icon={Droplets} tone="var(--s3)" note={`${fmt(today.waterM3 * 1000)} litres so far`} />
-        <Kpi label="Cost today" value={money(today.waterM3 * settings.waterTariff)} icon={Waves} tone="var(--s1)" note={`at S$${settings.waterTariff.toFixed(2)} per m³`} />
-        <Kpi
-          label="Litres per occupied room (yesterday)"
-          value={fmt((yday.waterM3 * 1000) / yday.roomNights)}
-          unit="L"
-          icon={Gauge}
-          tone="var(--s5)"
-          note="Industry good practice: under 800 L"
-        />
-        <Kpi
-          label="Night flow (leak check)"
-          value={fmt(nightMin, 2)}
-          unit="m³/h"
-          icon={MoonStar}
-          tone="var(--s2)"
-          note={nightExtra > 0.2 ? `${fmt(nightExtra, 1)} above normal ${NORMAL_NIGHT} m³/h` : `Normal is ${NORMAL_NIGHT} m³/h`}
-        />
+        <Kpi label="Water used" value={fmt(WATER.metered)} unit="m³" icon={Droplets} tone="var(--s1)" note={`${fmt(s.perGuest.litres)} litres per guest night`} />
+        <Kpi label="Water bill" value={money(s.cost.water)} icon={Receipt} tone="var(--s3)" note={`S$${settings.waterTariff.toFixed(2)} per m³, all charges`} />
+        <Kpi label="Wasted by leaks" value={fmt(WATER.wasted)} unit="m³" icon={AlertTriangle} tone="var(--s2)" note={`${money(s.waterCost.wasted)} paid for nothing`} />
+        <Kpi label="Saved by repairs" value={fmt(WATER.saved)} unit="m³" icon={PiggyBank} tone="var(--s4)" note={`${money(s.waterCost.saved)} not spent this month`} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)] xl:grid-rows-1">
-        {/* 1. Today vs a normal day */}
-        <Card
-          className="lg:col-span-2 xl:col-span-1"
-          title="Today vs a normal day"
-          subtitle="Whole-hotel flow, m³ per hour"
-          action={<ViewToggle value={view} onChange={setView} />}
-        >
-          {view === "chart" ? (
-            <>
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <Legend
-                  items={[
-                    { label: "Today", color: "var(--s3)", line: true },
-                    { label: "Normal day", color: "var(--text-3)", line: true, dashed: true },
-                  ]}
-                />
-                <span className="text-xs text-ink-2">
-                  So far: <span className="font-semibold text-ink tabular">{vsTypical >= 0 ? "+" : ""}{fmt(vsTypical, 0)}%</span> vs normal
-                </span>
-              </div>
-              <ChartBox>
-                <ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart data={flow} margin={{ top: 18, right: 8, left: -16, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id={`wf-${uid}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="var(--s3)" stopOpacity={0.45} />
-                        <stop offset="100%" stopColor="var(--s3)" stopOpacity={0.02} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid vertical={false} stroke="var(--grid)" strokeDasharray="3 5" />
-                    <ReferenceArea
-                      x1="00:00"
-                      x2="05:00"
-                      fill="var(--text-3)"
-                      fillOpacity={0.08}
-                      label={{ value: "Night: should be low", position: "insideTop", fill: "var(--text-2)", fontSize: 11 }}
-                    />
-                    <XAxis dataKey="label" {...axis} interval={3} />
-                    <YAxis {...axis} width={48} />
-                    <Tooltip
-                      cursor={{ stroke: "var(--text-3)", strokeDasharray: "3 3" }}
-                      content={<ChartTooltip unit=" m³/h" names={{ today: "Today", typical: "Normal day" }} />}
-                    />
-                    <ReferenceLine
-                      x={waterHourly[NOW.hour].label}
-                      stroke="var(--text-3)"
-                      label={{ value: "Now", position: "top", fill: "var(--text-2)", fontSize: 11 }}
-                    />
-                    <Line dataKey="typical" stroke="var(--text-3)" strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
-                    <Area
-                      dataKey="today"
-                      stroke="var(--s3)"
-                      strokeWidth={2.5}
-                      fill={`url(#wf-${uid})`}
-                      className="water-glow"
-                      dot={false}
-                      activeDot={{ r: 5, fill: "var(--s3)", stroke: "var(--surface)", strokeWidth: 2 }}
-                      isAnimationActive={false}
-                    />
-                  </ComposedChart>
-                </ResponsiveContainer>
-              </ChartBox>
-              <p className="mt-2 shrink-0 text-xs text-ink-2">
-                Peaks at breakfast (07:00–09:00) and evening (19:00–22:00) are guest showers. Flow that stays high at night, when everyone is
-                asleep, usually means a leak.
-              </p>
-            </>
-          ) : (
-            <DataTable
-              columns={[
-                { key: "label", label: "Hour" },
-                { key: "today", label: "Today m³/h", align: "right" },
-                { key: "typical", label: "Normal m³/h", align: "right" },
-              ]}
-              rows={flow.filter((h) => h.today !== null).map((h) => ({ label: h.label, today: fmt(h.today!, 2), typical: fmt(h.typical, 2) }))}
-            />
-          )}
+      <div className="grid gap-4 md:grid-cols-2 xl:min-h-0 xl:flex-1 xl:grid-cols-3 xl:grid-rows-1">
+        <Card title="Used, wasted and saved" subtitle="Water this month, in m³ and S$">
+          <Donut
+            format={(v) => `${fmt(v)} m³`}
+            center={`S$${fmt((s.waterCost.used + s.waterCost.wasted + s.waterCost.saved) / 1000, 1)}k`}
+            centerLabel="water value"
+            data={[
+              { label: "Used", value: WATER.used, color: "var(--s1)", note: money(s.waterCost.used) },
+              { label: "Wasted by leaks", value: WATER.wasted, color: "var(--s2)", note: money(s.waterCost.wasted) },
+              { label: "Saved by repairs", value: WATER.saved, color: "var(--s3)", note: `${money(s.waterCost.saved)} not spent` },
+            ]}
+          />
         </Card>
 
-        {/* 2. Daily trend vs target */}
-        <Card title="Daily water vs target" subtitle="Last 29 days, m³ per day · orange days need a look">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <Legend
-              items={[
-                { label: "Within target", color: "var(--s3)" },
-                { label: "Over target", color: "var(--s2)" },
-                { label: `Target ${DAILY_TARGET} m³`, color: "var(--text)", line: true, dashed: true },
-              ]}
-            />
-            <span className="text-xs text-ink-2">
-              <span className="font-semibold text-ink tabular">{overDays}</span> of 29 days over
-            </span>
-          </div>
-          <ChartBox>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={last29} margin={{ top: 18, right: 4, left: -16, bottom: 0 }} barCategoryGap="22%">
-                <CartesianGrid vertical={false} stroke="var(--grid)" strokeDasharray="3 5" />
-                <XAxis dataKey="label" {...axis} interval="preserveStartEnd" minTickGap={18} />
-                <YAxis {...axis} width={48} domain={[0, (max: number) => Math.ceil((max + 10) / 20) * 20]} />
-                <Tooltip cursor={{ fill: "var(--surface-2)" }} content={<ChartTooltip unit=" m³" names={{ m3: "Water" }} />} />
-                <ReferenceLine
-                  y={DAILY_TARGET}
-                  stroke="var(--text)"
-                  strokeDasharray="6 4"
-                />
-                <Bar dataKey="m3" radius={[4, 4, 0, 0]} isAnimationActive={false}>
-                  {last29.map((d) => (
-                    <Cell key={d.label} fill={d.m3 > DAILY_TARGET ? "var(--s2)" : "var(--s3)"} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </ChartBox>
-        </Card>
-
-        {/* 3. Where the water goes */}
-        <Card title="Where the water goes" subtitle="Yesterday, by area">
-          <div className="flex min-h-0 flex-col gap-3 xl:flex-1">
-            <div className="relative mx-auto aspect-square w-full max-w-[200px] shrink-0 xl:max-w-[180px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={zones}
-                    dataKey="m3"
-                    nameKey="zone"
-                    innerRadius="64%"
-                    outerRadius="100%"
-                    paddingAngle={1.5}
-                    stroke="var(--surface)"
-                    strokeWidth={2}
-                    startAngle={90}
-                    endAngle={-270}
-                    isAnimationActive={false}
-                    onMouseEnter={(_, i) => setHoverZone(i)}
-                    onMouseLeave={() => setHoverZone(null)}
-                  >
-                    {zones.map((z, i) => (
-                      <Cell key={z.zone} fill={z.color} opacity={hoverZone === null || hoverZone === i ? 1 : 0.35} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-              <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
-                <div>
-                  <div className="text-2xl font-semibold tabular">
-                    {hoverZone === null ? fmt(zoneTotal, 0) : fmt(zones[hoverZone].m3, 1)}
-                    <span className="text-sm font-normal text-ink-2"> m³</span>
+        <Card title="Leaks: found and fixed" subtitle="How each leak was fixed and the water it saves">
+          <ul className="grid gap-2">
+            {LEAKS.map((l) => {
+              const fixed = l.status === "fixed";
+              return (
+                <li key={l.id} className="rounded-xl border border-line p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-sm font-semibold leading-snug">{l.location}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium">
+                      {fixed ? <CheckCircle2 className="size-3.5 text-good" /> : <Wrench className="size-3.5 text-serious" />}
+                      {fixed ? "Fixed" : l.status === "repairing" ? "Repairing" : "To fix"}
+                    </span>
                   </div>
-                  <div className="text-xs text-ink-2">{hoverZone === null ? "total" : zones[hoverZone].zone}</div>
-                </div>
-              </div>
-            </div>
+                  <p className="mt-1 text-xs text-ink-2">{l.fix}</p>
+                  <p className="mt-1 text-xs">
+                    {fixed ? (
+                      <>
+                        Saves <span className="font-semibold tabular">{fmt(l.lossM3Day, 1)} m³ a day</span> ({money(l.lossM3Day * 30 * settings.waterTariff)} a month)
+                      </>
+                    ) : (
+                      <>
+                        Wasting <span className="font-semibold tabular">{fmt(l.lossM3Day, 1)} m³ a day</span> ({money(l.lossM3Day * settings.waterTariff)} a day)
+                      </>
+                    )}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
 
-            <ul className="grid gap-1 sm:grid-cols-2 xl:grid-cols-1">
-              {zones.map((z, i) => {
-                const Icon = z.icon;
-                return (
-                  <li
-                    key={z.zone}
-                    onMouseEnter={() => setHoverZone(i)}
-                    onMouseLeave={() => setHoverZone(null)}
-                    className={`flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors ${hoverZone === i ? "bg-surface-2" : ""}`}
-                  >
-                    <span
-                      className="grid size-7 shrink-0 place-items-center rounded-lg"
-                      style={{ background: `color-mix(in srgb, ${z.color} 16%, transparent)`, color: z.color }}
-                    >
-                      <Icon className="size-4" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium leading-tight">{z.zone}</span>
-                      <span className="block truncate text-xs text-ink-3">{z.detail}</span>
-                    </span>
-                    <span className="shrink-0 text-right text-sm tabular">
-                      <span className="font-semibold">{fmt((z.m3 / zoneTotal) * 100, 0)}%</span>
-                      <span className="block text-xs text-ink-2">{fmt(z.m3, 1)} m³</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+        <Card title="The water bill and how to save" subtitle="Three charges make up every m³">
+          <ul className="grid gap-1.5 text-sm">
+            {WATER_CHARGES.map((c) => (
+              <li key={c.item} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
+                <span>{c.item}</span>
+                <span className="text-right tabular">
+                  <span className="font-semibold">{money(c.perM3 * scale * WATER.metered)}</span>
+                  <span className="block text-xs text-ink-2">S${(c.perM3 * scale).toFixed(2)} per m³</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 grid gap-2 text-sm">
+            <div className="flex items-start gap-2 rounded-xl bg-surface-2 p-3">
+              <PiggyBank className="mt-0.5 size-4 shrink-0 text-good" />
+              <span>
+                Fixing the open leaks saves <span className="font-semibold">{money(openPerMonth)} a month</span> and{" "}
+                {fmt(WATER.openLossPerDay * 30)} m³ of water.
+              </span>
+            </div>
+            <div className="flex items-start gap-2 rounded-xl bg-surface-2 p-3">
+              <HandCoins className="mt-0.5 size-4 shrink-0 text-brand" />
+              <span>
+                Government help: PUB&apos;s Water Efficiency Fund can co-fund water-saving projects such as smart meters and recycling. Check eligibility before applying.
+              </span>
+            </div>
           </div>
         </Card>
       </div>

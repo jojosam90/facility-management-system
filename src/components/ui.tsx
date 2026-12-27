@@ -35,7 +35,7 @@ export function PageHeader({
   return (
     <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight lg:text-[22px]">{title}</h1>
+        <h1 className="text-xl font-semibold tracking-tight lg:text-[length:var(--h1-size)]">{title}</h1>
         {subtitle && <p className="mt-0.5 text-sm text-ink-2">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -114,7 +114,7 @@ export function Kpi({
         )}
       </div>
       <div className="mt-2 flex items-baseline gap-1">
-        <span className="text-2xl font-semibold tracking-tight tabular md:text-[28px]">{value}</span>
+        <span className="text-2xl font-semibold tracking-tight tabular md:text-[length:var(--kpi-size)]">{value}</span>
         {unit && <span className="text-sm text-ink-2">{unit}</span>}
       </div>
       {delta !== undefined && (
@@ -186,7 +186,7 @@ export function Segmented<T extends string>({
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`rounded-md px-2.5 py-1.5 font-medium transition-colors ${
+          className={`whitespace-nowrap rounded-md px-2.5 py-1.5 font-medium transition-colors ${
             value === o.value ? "bg-surface text-ink shadow-sm" : "text-ink-2 hover:text-ink"
           }`}
         >

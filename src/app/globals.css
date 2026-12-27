@@ -51,13 +51,49 @@
   --good-text: #4cc75e;
 }
 
+/* Type scale as variables so Version 3 (management view) can use larger text. */
+:root {
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 1.875rem;
+  --fs-4xl: 2.25rem;
+  --kpi-size: 28px;
+  --h1-size: 22px;
+}
+.v3 {
+  --fs-xs: 0.9375rem; /* 15px */
+  --fs-sm: 1.0625rem; /* 17px */
+  --fs-base: 1.1875rem; /* 19px */
+  --fs-lg: 1.3125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.125rem;
+  --fs-4xl: 2.75rem;
+  --kpi-size: 34px;
+  --h1-size: 28px;
+}
+
 @theme inline {
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.15rem;
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.4rem;
-  --text-base: 1.0625rem;
-  --text-base--line-height: 1.55rem;
+  --text-xs: var(--fs-xs);
+  --text-xs--line-height: calc(1.15 / 0.8125);
+  --text-sm: var(--fs-sm);
+  --text-sm--line-height: calc(1.4 / 0.9375);
+  --text-base: var(--fs-base);
+  --text-base--line-height: calc(1.55 / 1.0625);
+  --text-lg: var(--fs-lg);
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: var(--fs-xl);
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: var(--fs-2xl);
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: var(--fs-3xl);
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-4xl: var(--fs-4xl);
+  --text-4xl--line-height: calc(2.5 / 2.25);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -146,4 +182,20 @@ body {
 }
 .water-glow .recharts-area-curve {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--s3) 50%, transparent));
+}
+
+/* Green Plan report: always one landscape A4 page when printed */
+@page report {
+  size: A4 landscape;
+  margin: 8mm;
+}
+@media print {
+  .report-print {
+    page: report;
+    zoom: 0.66;
+  }
+  body:has(.report-print),
+  body:has(.report-print) main {
+    background: #fff;
+  }
 }

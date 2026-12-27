@@ -13,7 +13,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ChefHat, Pause, Play, Radio, Snowflake, TrendingUp, Wrench } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChefHat, Pause, Play, Radio, Snowflake, TrendingUp, Wrench } from "lucide-react";
+import Link from "next/link";
+import { LATENCY } from "@/lib/v2";
 import { Button, Card, ChartBox, Page, PageHeader, StatusPill } from "@/components/ui";
 import { NOW, devices, fmt, todayHourly } from "@/lib/data";
 import { useApp } from "@/components/providers";
@@ -167,22 +169,37 @@ export default function LivePage() {
           </ChartBox>
         </Card>
 
-        <Card title="Gateway & sensors" subtitle="Edge gateway GW-01 · B1 plant room">
-          <dl className="grid grid-cols-2 gap-2.5 text-sm xl:min-h-full xl:grid-rows-3">
-            {[
-              ["Devices online", `${online} of ${devices.length}`],
-              ["Protocols", "Modbus · Wi-Fi · LoRaWAN · Zigbee"],
-              ["MQTT latency", "180 ms"],
-              ["Offline buffer", "72 h capacity"],
-              ["Uplink", "Fibre + 4G backup"],
-              ["Last sync", running ? "just now" : "paused"],
-            ].map(([k, v]) => (
-              <div key={k} className="flex flex-col justify-center rounded-xl bg-surface-2 p-3">
-                <dt className="text-xs text-ink-2">{k}</dt>
-                <dd className="mt-0.5 font-medium leading-snug">{v}</dd>
-              </div>
+        <Card
+          title="Data freshness vs SLA"
+          subtitle={`Gateway GW-01 · ${online} of ${devices.length} devices online · MQTT 180 ms`}
+          action={
+            <Link href="/v2/dictionary" className="text-xs font-medium text-brand hover:underline">
+              What &ldquo;live&rdquo; means
+            </Link>
+          }
+        >
+          <ul className="space-y-1.5">
+            {LATENCY.map((l) => (
+              <li key={l.stream} className="flex items-center gap-2.5 rounded-xl bg-surface-2 px-3 py-2">
+                {l.ok ? (
+                  <CheckCircle2 className="size-4 shrink-0 text-good" aria-label="Within SLA" />
+                ) : (
+                  <AlertTriangle className="size-4 shrink-0 text-warning" aria-label="Outside SLA" />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-medium">{l.stream}</div>
+                  <div className="truncate text-xs text-ink-3">{l.detail}</div>
+                </div>
+                <div className="shrink-0 text-right text-xs tabular">
+                  <div className="font-semibold text-ink">{l.stream === "Live monitor" && !running ? "paused" : l.actual}</div>
+                  <div className="text-ink-3">SLA {l.sla}</div>
+                </div>
+              </li>
             ))}
-          </dl>
+          </ul>
+          <p className="mt-2 text-[11px] leading-snug text-ink-3">
+            Alerts run on the fast path (seconds) to catch cost spikes and equipment wear early. Cost and budget figures are batched daily and monthly.
+          </p>
         </Card>
       </div>
 
@@ -213,7 +230,7 @@ export default function LivePage() {
                 </span>
               }
             >
-              <div className={`grid gap-2.5 ${items.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"} xl:min-h-[140px] xl:flex-1`}>
+              <div className={`grid gap-2.5 ${items.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"} xl:min-h-[140px] xl:flex-[1_0_auto]`}>
                 {items.map((m) => (
                   <DeviceTile key={m.id} m={m} />
                 ))}
@@ -449,7 +466,7 @@ function ChillerCompare({ c1, c2 }: { c1: Meter; c2: Meter }) {
           <TrendingUp className="mt-0.5 size-3.5 shrink-0 text-serious" />
           <span>
             <span className="font-semibold text-ink">{worse.name}</span> uses {fmt(Math.abs(diff), 0)}% more power than {better.name} for
-            the same cooling ({fmt(Math.abs(k2 - k1), 0)} kW extra). Likely a fouled condenser: schedule a clean.
+            the same cooling ({fmt(Math.abs(k2 - k1), 0)} kW extra). Down 9% in 30 days: likely a fouled condenser. Clean it now to avoid early compressor wear.
           </span>
         </p>
       </div>
